@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 46% 98%;
+    --foreground: 28 15% 22%;
+    --card: 0 0% 100%;
+    --card-foreground: 28 15% 22%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 28 15% 22%;
+    --primary: 28 26% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 35 42% 91%;
+    --secondary-foreground: 28 22% 30%;
+    --muted: 35 32% 94%;
+    --muted-foreground: 30 8% 44%;
+    --accent: 92 12% 88%;
+    --accent-foreground: 100 14% 26%;
+    --destructive: 0 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 33 26% 88%;
+    --input: 33 22% 85%;
+    --ring: 28 26% 55%;
+    --radius: 0.9rem;
+    --sidebar: 34 35% 96%;
+    --sidebar-foreground: 28 15% 22%;
+
+    /* ── Motion tokens dùng chung toàn site (nhẹ nhàng, không nảy) ── */
+    --motion-fast: 140ms;
+    --motion-base: 220ms;
+    --motion-slow: 280ms;
+    --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: #eadbc2;
+    color: #3d3730;
+  }
+
+  /* Chuyển cảnh trang: fade-in + dịch lên 8px trong 220ms, easing mềm.
+     Dùng transform/opacity (không đổi layout) để tránh layout shift. */
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* Hiệu ứng xuất hiện nhẹ cho phần tử (dùng khi cần nhấn mạnh nội dung mới) */
+  @keyframes fade-up-soft {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+@layer components {
+  /* Bọc nội dung của template.tsx – chạy lại mỗi lần đổi route (kể cả back/forward) */
+  .page-enter {
+    animation: page-enter var(--motion-base) var(--motion-ease) both;
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center justify-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition-[background-color,box-shadow,transform] duration-200 ease-soft hover:bg-brand-600 hover:shadow-soft active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100;
+  }
+  .btn-soft {
+    @apply inline-flex items-center justify-center rounded-full bg-cream-200 px-5 py-2.5 text-sm font-medium text-brand-800 transition-[background-color,box-shadow,transform] duration-200 ease-soft hover:bg-cream-300 hover:shadow-soft active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100;
+  }
+  .section-title {
+    @apply font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+  }
+  .card-soft {
+    @apply rounded-2xl border border-cream-300 bg-white shadow-soft;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-[1280px] px-4 md:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Nội dung chính sách (HTML từ admin) */
+  .prose-policy h2 {
+    @apply mb-2 mt-6 text-lg font-semibold text-ink first:mt-0;
+  }
+  .prose-policy p {
+    @apply mb-3 leading-7 text-ink-muted;
+  }
+  .prose-policy ul {
+    @apply mb-3 list-disc pl-5 text-ink-muted;
+  }
+}
+
+/* Khi người dùng bật "giảm chuyển động": tắt animation/transition gần như hoàn toàn,
+   giữ nguyên trạng thái cuối và không làm chậm thao tác. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .page-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

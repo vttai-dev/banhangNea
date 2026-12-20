@@ -1,0 +1,42 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# local database cluster & backups (không đưa lên Git)
+/.pgdata/
+/backups/
+
+# media uploads local (chỉ giữ .gitkeep)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# env – KHÔNG bao giờ commit file .env
+.env
+.env*.local
+.env.production
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+
+# local development and editor metadata
+/.dev-server.log
+/.dev-server.pid
+/.inscode/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+*.tsbuildinfo
